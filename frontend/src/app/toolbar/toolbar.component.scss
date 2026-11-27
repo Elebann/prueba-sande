@@ -1,0 +1,87 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--mat-sys-surface, #fff);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.field label {
+  font-size: 11px;
+  color: #555;
+}
+.field input {
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 120px;
+}
+.supplier {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 4px;
+  position: relative;
+}
+.s-btn {
+  min-width: 32px;
+}
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 40px;
+  background: #fff;
+  border: 1px solid #ccc;
+  z-index: 10;
+  max-height: 200px;
+  overflow: auto;
+}
+.drop-item {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.drop-item:hover {
+  background: #eee;
+}
+.small input {
+  width: 60px;
+}
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chip-group {
+  font-size: 12px;
+  color: #1976d2;
+  font-weight: bold;
+  margin-right: 4px;
+}
+.chip {
+  border: 1px solid #1976d2;
+  background: #fff;
+  color: #1976d2;
+  border-radius: 12px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.chip.active {
+  background: #1976d2;
+  color: #fff;
+}
+.chip.green {
+  border-color: #388e3c;
+  color: #388e3c;
+}
+.chip.green.active {
+  background: #388e3c;
+  color: #fff;
+}

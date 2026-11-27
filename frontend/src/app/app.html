@@ -1,0 +1,18 @@
+<div class="page">
+  <app-toolbar (buscar)="onBuscar($event)" (guardar)="onGuardar()" (exportar)="onExportar()" (importar)="onImportar($event)" [canSave]="canSave()" [saving]="saving()" [hasRows]="hasRows()" />
+
+  @if (mensaje()) {
+    <p class="msg" role="status" aria-live="polite">{{ mensaje() }}</p>
+  }
+  @if (consultaResource.error()) {
+    <p class="msg" role="alert">Error: {{ consultaResource.error()?.message }}</p>
+  }
+
+  <p class="total">Total sobre CODIGO: {{ total() }}</p>
+
+  @if (consultaResource.isLoading()) {
+    <mat-spinner diameter="24"></mat-spinner>
+  }
+
+  <app-grid [rows]="rows()" [saving]="saving()" (rowChange)="onRowChange($event)" />
+</div>

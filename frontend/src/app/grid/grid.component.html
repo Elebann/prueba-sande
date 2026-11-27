@@ -1,0 +1,105 @@
+<div class="table-wrap">
+  <table mat-table [dataSource]="rows()" [trackBy]="trackByProducto" class="mat-elevation-z2">
+    <caption class="sr-only">
+      Listado de productos duplicados del proveedor seleccionado
+    </caption>
+    
+    <ng-container matColumnDef="seccion">
+      <th mat-header-cell *matHeaderCellDef>SECCIÓN</th>
+      <td mat-cell *matCellDef="let r">{{ r.seccion }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="categoria">
+      <th mat-header-cell *matHeaderCellDef>CATEGORIA</th>
+      <td mat-cell *matCellDef="let r" class="truncate">{{ r.categoria }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="codigo">
+      <th mat-header-cell *matHeaderCellDef>CODIGO</th>
+      <td mat-cell *matCellDef="let r" class="code">{{ r.codigo }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="code">
+      <th mat-header-cell *matHeaderCellDef>CODE</th>
+      <td mat-cell *matCellDef="let r">{{ r.code }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="producto">
+      <th mat-header-cell *matHeaderCellDef>PRODUCTO</th>
+      <td mat-cell *matCellDef="let r" class="truncate">{{ r.producto }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="nClientes">
+      <th mat-header-cell *matHeaderCellDef>#</th>
+      <td mat-cell *matCellDef="let r">{{ r.nClientes }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="tipo">
+      <th mat-header-cell *matHeaderCellDef>▽</th>
+      <td mat-cell *matCellDef="let r">{{ r.tipo }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="situacion">
+      <th mat-header-cell *matHeaderCellDef>▽</th>
+      <td mat-cell *matCellDef="let r">{{ r.situacion }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="fui">
+      <th mat-header-cell *matHeaderCellDef>FUI</th>
+      <td mat-cell *matCellDef="let r">{{ r.fui }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="marca">
+      <th mat-header-cell *matHeaderCellDef>MARCA</th>
+      <td mat-cell *matCellDef="let r">{{ r.marca }}</td>
+    </ng-container>
+    
+    <ng-container matColumnDef="codigoN">
+      <th mat-header-cell *matHeaderCellDef>CODIGO N</th>
+      <td mat-cell *matCellDef="let r">
+        <input
+          matInput
+          [(ngModel)]="r.codigoN"
+          (input)="onCodigoNInput(r, r.codigoN || '')"
+          [matAutocomplete]="autoPrincipal"
+          placeholder=""
+        />
+        @if (r.codigoN || r.destId) {
+           <button mat-icon-button type="button" class="clear-btn" (click)="clearSelection(r)" matTooltip="Cancelar selección" aria-label="Cancelar selección de CODIGO N">
+             <mat-icon>close</mat-icon>
+           </button>
+         }
+         <mat-autocomplete
+          #autoPrincipal="matAutocomplete"
+          (optionSelected)="onPrincipalSelected(r, $event.option.value)"
+          panelWidth="420"
+        >
+          @if (lastPrincipal()) {
+            <mat-option [value]="lastPrincipal()!.codigo" class="principal-option last-option">
+              <div class="option-code">Usar último</div>
+              <div class="option-meta">{{ lastPrincipal()!.codigo }} — {{ lastPrincipal()!.proveedor }}</div>
+            </mat-option>
+          }
+          @for (p of principalOptions()[r.idProducto] ?? []; track p.idProducto) {
+            <mat-option [value]="p.codigo" class="principal-option">
+              <div class="option-code">{{ p.codigo }}</div>
+              <div class="option-meta">{{ p.proveedor }} — {{ p.producto }}</div>
+            </mat-option>
+          }
+        </mat-autocomplete>
+      </td>
+    </ng-container>
+    
+    <ng-container matColumnDef="destino">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let r" class="truncate dest">
+        @if (getPrincipal(r)) {
+          {{ getPrincipal(r)?.proveedor }} — {{ getPrincipal(r)?.producto }}
+        }
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+</div>

@@ -1,0 +1,119 @@
+<header class="toolbar">
+  <div class="field">
+    <label>Marca</label>
+    <input 
+        matInput [value]="marcaInput"
+        (input)="onMarcaInputEvent($event)"
+        [matAutocomplete]="autoMarca"
+        placeholder="Ej. ENERPAC"
+    />
+    <mat-autocomplete 
+        #autoMarca="matAutocomplete"
+        (optionSelected)="onMarcaSelected($event.option.value)">
+        
+        @for (m of marcas(); track m.idMarca) {
+            <mat-option [value]="m.marca">{{ m.marca }}</mat-option>
+        }
+    </mat-autocomplete>
+  </div>
+
+  <div class="field supplier">
+    <button 
+        mat-raised-button color="primary"
+        class="s-btn"
+        (click)="showProveedorList.set(!showProveedorList())">
+    S</button>
+
+    <input 
+        matInput [(ngModel)]="proveedorInput"
+        (input)="onProveedorInput(proveedorInput)"
+        placeholder="Ej. D-OTERO D"
+        (focus)="showProveedorList.set(true)" />
+
+    @if (showProveedorList() && proveedores().length) {
+      <div class="dropdown">
+        @for (p of proveedores(); track p.idEntidad) {
+          <div class="drop-item" (click)="seleccionarProveedor(p)">
+            {{ p.abreviacion }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="field small">
+    <label>#C</label>
+    <input 
+        matInput
+        type="number"
+        [(ngModel)]="minClientes" />
+  </div>
+
+  <div class="chips">
+    <span class="chip-group">G P R S</span>
+    @for (t of tipos; track t) {
+        <button
+        class="chip" 
+        [class.active]="tiposSel().has(t)"
+        (click)="toggleTipo(t)">
+        {{ t }}
+        </button>
+    }
+  </div>
+
+  <div class="chips">
+    <span class="chip-group green"># A C D I</span>
+    @for (s of sits; track s) {
+      <button 
+        class="chip green"
+        [class.active]="sitsSel().has(s)"
+        (click)="toggleSit(s)">
+        {{ s }}
+      </button>
+    }
+  </div>
+
+  <button
+    mat-icon-button
+    color="primary"
+    (click)="consultar()"
+    matTooltip="Buscar"
+    aria-label="Buscar productos">
+    <mat-icon>search</mat-icon>
+  </button>
+
+  <button
+    mat-icon-button
+    color="primary"
+    (click)="guardar.emit()"
+    [disabled]="!canSave() || saving()"
+    matTooltip="Guardar"
+    aria-label="Guardar unificaciones">
+    <mat-icon>save</mat-icon>
+  </button>
+
+  <button
+    mat-icon-button
+    color="primary"
+    (click)="exportar.emit()"
+    [disabled]="!hasRows()"
+    matTooltip="Descarga la tabla actual en Excel (incluye CODIGO N para modificación masiva)"
+    aria-label="Descarga la tabla actual en Excel (incluye CODIGO N para modificación masiva)">
+    <mat-icon>download</mat-icon>
+  </button>
+
+  <button
+    mat-icon-button
+    color="primary"
+    (click)="fileInput.click()"
+    matTooltip="Carga un Excel y rellena CODIGO N en el campo (sujeto a validación: no guarda automáticamente)"
+    aria-label="Carga un Excel y rellena CODIGO N en el campo (sujeto a validación: no guarda automáticamente)">
+    <mat-icon>upload</mat-icon>
+  </button>
+  <input #fileInput type="file" accept=".xlsx,.xls" hidden (change)="onFileSelected($event)" />
+  
+  
+  @if (saving()) {
+    <mat-spinner diameter="24"></mat-spinner>
+  }
+</header>

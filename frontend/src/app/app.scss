@@ -1,0 +1,24 @@
+.page {
+  padding: 12px;
+  font-family: Roboto, sans-serif;
+}
+.total {
+  font-weight: bold;
+  color: #1976d2;
+  margin: 8px 0;
+}
+.msg {
+  color: #c62828;
+  margin: 8px 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
